@@ -1,6 +1,6 @@
 [project]
 name = "argsense"
-version = "3.1.1"
+version = "3.1.2"
 description = "New command line interface based on Rich library."
 authors = [{ name = "Likianta", email = "likianta@foxmail.com" }]
 license = "MIT"
@@ -25,7 +25,7 @@ dev = [
     "docopt>=0.6.2",
     "faker>=40.43.0; python_version >= '3.12'",
     "fire>=0.7.1",
-    "lk-utils>=3.8.3b2; python_version >= '3.11'",
+    "lk-utils>=3.8.5; python_version >= '3.11'",
     "pillow>=13.0.0; python_version >= '3.11'",
     "playwright>=1.63.0; python_version >= '3.12'",
     "streamlit-canary>=0.5.2a0; python_version >= '3.11'",

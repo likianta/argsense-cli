@@ -1,5 +1,9 @@
 # Changelog
 
+### 3.1.2 (2026-11-18)
+
+- Fix name mismatches for custom grouped commands.
+
 ### 3.1.1 (2026-10-30)
 
 - Redirect insufficient bare invocation to help interface.

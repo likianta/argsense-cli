@@ -1,28 +1,28 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.9"
 resolution-markers = [
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version == '3.11.*' and sys_platform != 'linux'",
-    "python_full_version == '3.10.*' and sys_platform != 'linux'",
-    "python_full_version < '3.10' and sys_platform != 'linux'",
     "python_full_version == '3.11.*' and sys_platform == 'linux'",
+    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.10.*' and sys_platform == 'linux'",
+    "python_full_version < '3.10' and sys_platform != 'linux'",
     "python_full_version < '3.10' and sys_platform == 'linux'",
 ]
 
@@ -43,8 +43,8 @@ name = "anyio"
 version = "4.15.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "idna", marker = "python_full_version >= '3.11'" },
-    { name = "typing-extensions", marker = "python_full_version >= '3.11' and python_full_version < '3.15'" },
+    { name = "idna" },
+    { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz", hash = "sha256:9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94", size = 276966, upload-time = "2026-09-05T10:42:39.44Z" }
 wheels = [
@@ -53,7 +53,7 @@ wheels = [
 
 [[package]]
 name = "argsense"
-version = "3.1.1b0"
+version = "3.1.2a0"
 source = { editable = "." }
 dependencies = [
     { name = "neoprint" },
@@ -117,7 +117,7 @@ dev = [
     { name = "docopt", specifier = ">=0.6.2" },
     { name = "faker", marker = "python_full_version >= '3.12'", specifier = ">=40.43.0" },
     { name = "fire", specifier = ">=0.7.1" },
-    { name = "lk-utils", marker = "python_full_version >= '3.11'", specifier = ">=3.8.3b2", index = "http://localhost:2131/" },
+    { name = "lk-utils", marker = "python_full_version >= '3.11'", specifier = ">=3.8.5", index = "http://localhost:2131/" },
     { name = "pillow", marker = "python_full_version >= '3.11'", specifier = ">=13.0.0" },
     { name = "playwright", marker = "python_full_version >= '3.12'", specifier = ">=1.63.0" },
     { name = "streamlit-canary", marker = "python_full_version >= '3.11'", specifier = ">=0.5.2a0", index = "http://localhost:2131/" },
@@ -150,7 +150,7 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "pycparser", marker = "(python_full_version >= '3.11' and implementation_name != 'PyPy' and sys_platform == 'win32') or (python_full_version == '3.11.*' and implementation_name != 'PyPy' and sys_platform != 'linux' and sys_platform != 'win32')" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
@@ -194,7 +194,7 @@ resolution-markers = [
     "python_full_version < '3.10' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "colorama", marker = "python_full_version < '3.10' and sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/b9/2e/0090cbf739cee7d23781ad4b89a9894a41538e4fcf4c31dcdd705b78eb8b/click-8.1.8.tar.gz", hash = "sha256:ed53c9d8990d83c2a27deae68e4ee337473f6330c040a31d4225c9574d16096a", size = 226593, upload-time = "2024-12-21T18:38:44.339Z" }
 wheels = [
@@ -206,25 +206,25 @@ name = "click"
 version = "8.5.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 resolution-markers = [
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version == '3.11.*' and sys_platform != 'linux'",
-    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.11.*' and sys_platform == 'linux'",
+    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.10.*' and sys_platform == 'linux'",
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz", hash = "sha256:ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34", size = 382235, upload-time = "2026-08-26T13:33:14.56Z" }
@@ -252,7 +252,7 @@ name = "clr-loader"
 version = "0.3.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "cffi", marker = "(python_full_version >= '3.11' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32')" },
+    { name = "cffi" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/e4/46/7eea92b6aa2d68af78e049cbecec5f757f1aad44ecdecdc16bbad7eead51/clr_loader-0.3.1.tar.gz", hash = "sha256:2e073e9aaf49d1ae2f56ecba27987ad5fb68be4bcd9dd34a5bed8f0e4e128366", size = 86805, upload-time = "2026-04-18T17:49:44.287Z" }
 wheels = [
@@ -273,10 +273,10 @@ name = "cyclopts"
 version = "5.2.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "attrs", marker = "python_full_version >= '3.12'" },
-    { name = "docstring-parser", marker = "python_full_version >= '3.12'" },
-    { name = "rich", marker = "python_full_version >= '3.12'" },
-    { name = "rich-rst", marker = "python_full_version >= '3.12'" },
+    { name = "attrs" },
+    { name = "docstring-parser" },
+    { name = "rich" },
+    { name = "rich-rst" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/28/c1/3debeeb6e0eb74a51d6f8cf1f273ed7c479e3321631cbf89fb9700e65e28/cyclopts-5.2.0.tar.gz", hash = "sha256:b63c1b1beaadf3ead19214385a0f90b990f152c4107c174e1724c45dc71e9541", size = 246542, upload-time = "2026-10-06T15:02:39.212Z" }
 wheels = [
@@ -326,7 +326,7 @@ name = "dotnet-webview2-winforms"
 version = "1.0.4258.31"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "pythonnet", marker = "(python_full_version >= '3.11' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32')" },
+    { name = "pythonnet" },
 ]
 wheels = [
     { url = "https://pypi.tuna.tsinghua.edu.cn/packages/88/e3/f4b02f77b6e0a021bb37885a0b5e8e951e902546019e67d0529c11cda0a5/dotnet_webview2_winforms-1.0.4258.31-py3-none-win32.whl", hash = "sha256:4704a91d0223af589639bd251fb7f8d4b37103beddaf26d1903ac2044e6c8d84", size = 250036, upload-time = "2026-10-05T00:52:10.126Z" },
@@ -339,7 +339,7 @@ name = "faker"
 version = "40.43.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "tzdata", marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/33/6c/b8793efc2f00a912ef17cf0b61b717cddf34607499efcb8a32238c119368/faker-40.43.0.tar.gz", hash = "sha256:02fae4327c03a4a6315e1b428a3878f435bfc276c93435ea349b95c0c9372361", size = 2032713, upload-time = "2026-10-09T20:06:29.652Z" }
 wheels = [
@@ -620,7 +620,7 @@ resolution-markers = [
     "python_full_version < '3.10' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "uc-micro-py", marker = "python_full_version < '3.10'" },
+    { name = "uc-micro-py" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/2a/ae/bb56c6828e4797ba5a4821eec7c43b8bf40f69cda4d4f5f8c8a2810ec96a/linkify-it-py-2.0.3.tar.gz", hash = "sha256:68cda27e162e9215c17d786649d1da0021a451bdc436ef9e0fa0ba5234b9b048", size = 27946, upload-time = "2024-02-04T14:48:04.179Z" }
 wheels = [
@@ -632,25 +632,25 @@ name = "linkify-it-py"
 version = "2.2.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 resolution-markers = [
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version == '3.11.*' and sys_platform != 'linux'",
-    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.11.*' and sys_platform == 'linux'",
+    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.10.*' and sys_platform == 'linux'",
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/45/98/7a1a5f31fd5c7ba93e963b168e244b8e3dd705b3d2a718e3c3307583bf57/linkify_it_py-2.2.0.tar.gz", hash = "sha256:907acd2d17ac1fbb9ddb62c8957ccbd6158cac602231a15c3b0cd1e215f03cee", size = 32939, upload-time = "2026-08-29T07:07:08.305Z" }
@@ -660,17 +660,17 @@ wheels = [
 
 [[package]]
 name = "lk-utils"
-version = "3.8.3b2"
+version = "3.8.6a0"
 source = { registry = "http://localhost:2131/" }
 dependencies = [
-    { name = "argsense", marker = "python_full_version >= '3.11'" },
-    { name = "neoprint", marker = "python_full_version >= '3.11'" },
-    { name = "psutil", marker = "python_full_version >= '3.11'" },
-    { name = "pyyaml", marker = "python_full_version >= '3.11'" },
-    { name = "rich", marker = "python_full_version >= '3.11'" },
+    { name = "argsense" },
+    { name = "neoprint" },
+    { name = "psutil" },
+    { name = "pyyaml" },
+    { name = "rich" },
 ]
 wheels = [
-    { url = "http://localhost:2131/lk-utils/lk_utils-3.8.3b2-py3-none-any.whl" },
+    { url = "http://localhost:2131/lk-utils/lk_utils-3.8.6a0-py3-none-any.whl" },
 ]
 
 [[package]]
@@ -682,7 +682,7 @@ resolution-markers = [
     "python_full_version < '3.10' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "mdurl", marker = "python_full_version < '3.10'" },
+    { name = "mdurl" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/38/71/3b932df36c1a044d397a1f92d1cf91ee0a503d91e470cbd670aa66b07ed0/markdown-it-py-3.0.0.tar.gz", hash = "sha256:e3f60a94fa066dc52ec76661e37c851cb232d92f9886b15cb560aaada2df8feb", size = 74596, upload-time = "2023-06-03T06:41:14.443Z" }
 wheels = [
@@ -691,7 +691,7 @@ wheels = [
 
 [package.optional-dependencies]
 linkify = [
-    { name = "linkify-it-py", version = "2.0.3", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }, marker = "python_full_version < '3.10'" },
+    { name = "linkify-it-py", version = "2.0.3", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" } },
 ]
 
 [[package]]
@@ -699,29 +699,29 @@ name = "markdown-it-py"
 version = "4.2.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 resolution-markers = [
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version == '3.11.*' and sys_platform != 'linux'",
-    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.11.*' and sys_platform == 'linux'",
+    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.10.*' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "mdurl", marker = "python_full_version >= '3.10'" },
+    { name = "mdurl" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz", hash = "sha256:04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49", size = 82454, upload-time = "2026-05-07T12:08:28.36Z" }
 wheels = [
@@ -730,7 +730,7 @@ wheels = [
 
 [package.optional-dependencies]
 linkify = [
-    { name = "linkify-it-py", version = "2.2.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }, marker = "python_full_version >= '3.10'" },
+    { name = "linkify-it-py", version = "2.2.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" } },
 ]
 
 [[package]]
@@ -742,7 +742,7 @@ resolution-markers = [
     "python_full_version < '3.10' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "markdown-it-py", version = "3.0.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }, marker = "python_full_version < '3.10'" },
+    { name = "markdown-it-py", version = "3.0.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" } },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/19/03/a2ecab526543b152300717cf232bb4bb8605b6edb946c845016fa9c9c9fd/mdit_py_plugins-0.4.2.tar.gz", hash = "sha256:5f2cd1fdb606ddf152d37ec30e46101a60512bc0e5fa1a7002c36647b09e26b5", size = 43542, upload-time = "2024-09-09T20:27:49.564Z" }
 wheels = [
@@ -754,29 +754,29 @@ name = "mdit-py-plugins"
 version = "0.6.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 resolution-markers = [
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version == '3.11.*' and sys_platform != 'linux'",
-    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.11.*' and sys_platform == 'linux'",
+    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.10.*' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "markdown-it-py", version = "4.2.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }, marker = "python_full_version >= '3.10'" },
+    { name = "markdown-it-py", version = "4.2.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" } },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/59/fc/f8d0863f8862f25602c0404d75568e89fb6b4109804645e5cdfb1be5cf56/mdit_py_plugins-0.6.1.tar.gz", hash = "sha256:a2bca0f039f39dbd35fb74ae1b5f998608c437463371f0ff7f49a19a17a114d0", size = 56114, upload-time = "2026-05-13T09:03:38.91Z" }
 wheels = [
@@ -942,21 +942,21 @@ name = "platformdirs"
 version = "4.13.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 resolution-markers = [
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version == '3.11.*' and sys_platform != 'linux'",
     "python_full_version == '3.11.*' and sys_platform == 'linux'",
@@ -971,8 +971,8 @@ name = "playwright"
 version = "1.64.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "greenlet", marker = "python_full_version >= '3.12'" },
-    { name = "pyee", marker = "python_full_version >= '3.12'" },
+    { name = "greenlet" },
+    { name = "pyee" },
 ]
 wheels = [
     { url = "https://pypi.tuna.tsinghua.edu.cn/packages/cc/b7/24e5c283694e7a63aa376ddde395031decd7d627c77b34a58953176e8a19/playwright-1.64.0-py3-none-macosx_10_13_x86_64.whl", hash = "sha256:d76a501c9930b5a097b00e2448cda2200122a1e8e4be762ff535c1b076277737", size = 44347913, upload-time = "2026-10-13T23:35:20.723Z" },
@@ -1036,11 +1036,11 @@ name = "pyapp-window"
 version = "2.3.0"
 source = { registry = "http://localhost:2131/" }
 dependencies = [
-    { name = "argsense", marker = "python_full_version >= '3.11'" },
-    { name = "lk-utils", marker = "python_full_version >= '3.11'" },
-    { name = "pythonnet", marker = "python_full_version >= '3.11' and sys_platform == 'win32'" },
-    { name = "pywebview", marker = "python_full_version >= '3.11' and python_full_version < '3.15' and sys_platform == 'linux'" },
-    { name = "toga", marker = "python_full_version >= '3.11' and sys_platform != 'linux'" },
+    { name = "argsense" },
+    { name = "lk-utils" },
+    { name = "pythonnet", marker = "sys_platform == 'win32'" },
+    { name = "pywebview", marker = "python_full_version < '3.15' and sys_platform == 'linux'" },
+    { name = "toga", marker = "sys_platform != 'linux'" },
 ]
 wheels = [
     { url = "http://localhost:2131/pyapp-window/pyapp_window-2.3.0-py3-none-any.whl" },
@@ -1089,7 +1089,7 @@ name = "pyee"
 version = "14.0.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version >= '3.12'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/1d/f1/fdedc2c75c3e31a330659c85e5793bb18b3397981fbf0844c6dee5b18926/pyee-14.0.0.tar.gz", hash = "sha256:76dd0f4314ecd27f02dc73589dea7fd3853f9b6176d8ef9b122860657e3602de", size = 98760, upload-time = "2026-08-13T04:26:11.021Z" }
 wheels = [
@@ -1110,7 +1110,7 @@ name = "pygobject"
 version = "3.58.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "pycairo", marker = "(python_full_version >= '3.11' and python_full_version < '3.15' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform) or (python_full_version >= '3.12' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform)" },
+    { name = "pycairo" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/65/1e/d590f82e14db75945b03f6b63e0f19662e0340babd8f574fdb1bb5a015e2/pygobject-3.58.1.tar.gz", hash = "sha256:4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23", size = 1408671, upload-time = "2026-10-09T11:29:48.929Z" }
 
@@ -1128,7 +1128,7 @@ name = "pythonnet"
 version = "3.2.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "clr-loader", marker = "(python_full_version >= '3.11' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32')" },
+    { name = "clr-loader" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/ef/34/98f38d7ca1e9eb684d297d1d6a9420f3f3a32f411eae82a7f25a2b783539/pythonnet-3.2.1.tar.gz", hash = "sha256:c86e8dd31268f6e0c48fcc4d6030041316d49ed2764a1cb6ea8c37876e07c572", size = 257852, upload-time = "2026-10-08T12:23:35.866Z" }
 wheels = [
@@ -1140,9 +1140,9 @@ name = "pywebview"
 version = "6.2.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "bottle", marker = "python_full_version >= '3.11' and sys_platform == 'linux'" },
-    { name = "proxy-tools", marker = "python_full_version >= '3.11' and sys_platform == 'linux'" },
-    { name = "typing-extensions", marker = "python_full_version >= '3.11' and sys_platform == 'linux'" },
+    { name = "bottle" },
+    { name = "proxy-tools" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/59/4a/05307135dafba67778669d194bd1a3822a7685ec9ee8a6d7e70856c1a551/pywebview-6.2.1.tar.gz", hash = "sha256:71b7136752e40824655304d938efb62014218d1a90bd8e87e1cbdb1ce9c466af", size = 513126, upload-time = "2026-04-15T09:02:16.595Z" }
 wheels = [
@@ -1241,8 +1241,8 @@ name = "rich-rst"
 version = "2.2.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "pygments", marker = "python_full_version >= '3.12'" },
-    { name = "rich", marker = "python_full_version >= '3.12'" },
+    { name = "pygments" },
+    { name = "rich" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/cf/0e/faf7c7e36630561e3e9611730c47510cd972dd5fde8f95941ff78f76accd/rich_rst-2.2.0.tar.gz", hash = "sha256:b1e6a67f8f694a6f36035624bf73e2b1a0a4be13edaf3ba5e654d9758b61073a", size = 326270, upload-time = "2026-09-27T19:12:42.163Z" }
 wheels = [
@@ -1306,8 +1306,8 @@ name = "starlette"
 version = "1.8.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "anyio", marker = "python_full_version >= '3.11'" },
-    { name = "typing-extensions", marker = "python_full_version >= '3.11' and python_full_version < '3.13'" },
+    { name = "anyio" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/e9/0c/6efb252d091ecccd7d62048ae11f0ea35cd75a4fbaeea5e30f9c3bf91d10/starlette-1.8.0.tar.gz", hash = "sha256:1565dc0b35d5737a271ed1e0e04e949f4e81198799f216d2667b0a0fb9cf9522", size = 2730457, upload-time = "2026-10-13T07:54:39.53Z" }
 wheels = [
@@ -1319,13 +1319,13 @@ name = "streamlit-canary"
 version = "0.5.2a0"
 source = { registry = "http://localhost:2131/" }
 dependencies = [
-    { name = "argsense", marker = "python_full_version >= '3.11'" },
-    { name = "lk-utils", marker = "python_full_version >= '3.11'" },
-    { name = "neoprint", marker = "python_full_version >= '3.11'" },
-    { name = "pyapp-window", marker = "python_full_version >= '3.11'" },
-    { name = "starlette", marker = "python_full_version >= '3.11'" },
-    { name = "uvicorn", extra = ["standard"], marker = "python_full_version >= '3.11'" },
-    { name = "watchdog", marker = "python_full_version >= '3.11'" },
+    { name = "argsense" },
+    { name = "lk-utils" },
+    { name = "neoprint" },
+    { name = "pyapp-window" },
+    { name = "starlette" },
+    { name = "uvicorn", extra = ["standard"] },
+    { name = "watchdog" },
 ]
 wheels = [
     { url = "http://localhost:2131/streamlit-canary/streamlit_canary-0.5.2a0-py3-none-any.whl" },
@@ -1349,25 +1349,25 @@ name = "termcolor"
 version = "3.3.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 resolution-markers = [
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' in sys_platform",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' not in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' in sys_platform",
-    "python_full_version >= '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and 'freebsd' not in sys_platform",
     "python_full_version == '3.11.*' and sys_platform != 'linux'",
-    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.11.*' and sys_platform == 'linux'",
+    "python_full_version == '3.10.*' and sys_platform != 'linux'",
     "python_full_version == '3.10.*' and sys_platform == 'linux'",
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/46/79/cf31d7a93a8fdc6aa0fbb665be84426a8c5a557d9240b6239e9e11e35fc5/termcolor-3.3.0.tar.gz", hash = "sha256:348871ca648ec6a9a983a13ab626c0acce02f515b9e1983332b17af7979521c5", size = 14434, upload-time = "2025-12-29T12:55:21.882Z" }
@@ -1401,12 +1401,12 @@ name = "toga"
 version = "0.5.7"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "toga-android", marker = "python_full_version >= '3.11' and sys_platform == 'android'" },
-    { name = "toga-cocoa", marker = "python_full_version >= '3.11' and sys_platform == 'darwin'" },
-    { name = "toga-gtk", marker = "python_full_version >= '3.11' and sys_platform != 'linux' and 'freebsd' in sys_platform" },
-    { name = "toga-ios", marker = "python_full_version >= '3.11' and sys_platform == 'ios'" },
-    { name = "toga-web", marker = "python_full_version >= '3.11' and sys_platform == 'emscripten'" },
-    { name = "toga-winforms", marker = "python_full_version >= '3.11' and sys_platform == 'win32'" },
+    { name = "toga-android", marker = "sys_platform == 'android'" },
+    { name = "toga-cocoa", marker = "sys_platform == 'darwin'" },
+    { name = "toga-gtk", marker = "'freebsd' in sys_platform" },
+    { name = "toga-ios", marker = "sys_platform == 'ios'" },
+    { name = "toga-web", marker = "sys_platform == 'emscripten'" },
+    { name = "toga-winforms", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/23/de/8ebcc2032e2887dbba5914eec7544ef92e85b69e930585b9c9cb7f7f2f85/toga-0.5.7.tar.gz", hash = "sha256:97511df2ab482c5004d1a5579f82fc84592ffac2711269a468f3a39e587645c8", size = 4198, upload-time = "2026-10-01T06:42:16.509Z" }
 wheels = [
@@ -1418,7 +1418,7 @@ name = "toga-android"
 version = "0.5.7"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "toga-core", marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
+    { name = "toga-core" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/21/e7/285df669e30ba2d028c14a09095b1b13704e01479fdd65032499bfa55dbb/toga_android-0.5.7.tar.gz", hash = "sha256:6eadec2da9ff584cfe1b1a8ae4226068d84b8f14cdd8132300afb5109eeddcd1", size = 82522, upload-time = "2026-10-01T06:42:16.217Z" }
 wheels = [
@@ -1430,11 +1430,11 @@ name = "toga-cocoa"
 version = "0.5.7"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "fonttools", marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "packaging", marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "platformdirs", version = "4.13.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }, marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "rubicon-objc", marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "toga-core", marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
+    { name = "fonttools" },
+    { name = "packaging" },
+    { name = "platformdirs", version = "4.13.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" } },
+    { name = "rubicon-objc" },
+    { name = "toga-core" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/9e/63/275b00989233b1f0fb38f4c29d2a12e7c8d50749523a0cec4e495ae939ab/toga_cocoa-0.5.7.tar.gz", hash = "sha256:f391a496dd484108b534ded54a1afcdd8bbdade1fbffb3f06704a134d0ded1a8", size = 483848, upload-time = "2026-10-01T06:42:13.027Z" }
 wheels = [
@@ -1446,7 +1446,7 @@ name = "toga-core"
 version = "0.5.7"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "travertino", marker = "python_full_version >= '3.11' and sys_platform != 'linux'" },
+    { name = "travertino" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/76/10/02bde90457becf905952673ffc6df1f573435b5099ae50194ea3d8223916/toga_core-0.5.7.tar.gz", hash = "sha256:e920c81a7cb4bb5660008a16e05b8e0972a348fd3f84f44f3556f9ecac29ff8e", size = 1065875, upload-time = "2026-10-01T06:42:18.079Z" }
 wheels = [
@@ -1458,11 +1458,11 @@ name = "toga-gtk"
 version = "0.5.7"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "packaging", marker = "(python_full_version >= '3.11' and python_full_version < '3.15' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform) or (python_full_version >= '3.12' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform)" },
-    { name = "platformdirs", version = "4.13.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }, marker = "(python_full_version >= '3.11' and python_full_version < '3.15' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform) or (python_full_version >= '3.12' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform)" },
-    { name = "pycairo", marker = "(python_full_version >= '3.11' and python_full_version < '3.15' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform) or (python_full_version >= '3.12' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform)" },
-    { name = "pygobject", marker = "(python_full_version >= '3.11' and python_full_version < '3.15' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform) or (python_full_version >= '3.12' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform)" },
-    { name = "toga-core", marker = "(python_full_version >= '3.11' and python_full_version < '3.15' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version >= '3.15' and sys_platform == 'win32' and 'freebsd' in sys_platform) or (python_full_version >= '3.12' and sys_platform != 'linux' and sys_platform != 'win32' and 'freebsd' in sys_platform)" },
+    { name = "packaging" },
+    { name = "platformdirs", version = "4.13.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" } },
+    { name = "pycairo" },
+    { name = "pygobject" },
+    { name = "toga-core" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/e2/aa/b4862f9169880ced2175ecdf22d4650c74e0e7d16a130ddee76014ac9600/toga_gtk-0.5.7.tar.gz", hash = "sha256:8e3d02962f0543b09ef8e57c3d6ad0784666810538e4107885e7561f6a1cafad", size = 88568, upload-time = "2026-10-01T06:42:18.964Z" }
 wheels = [
@@ -1474,9 +1474,9 @@ name = "toga-ios"
 version = "0.5.7"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "fonttools", marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "rubicon-objc", marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "toga-core", marker = "(python_full_version == '3.11.*' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform == 'win32') or (python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')" },
+    { name = "fonttools" },
+    { name = "rubicon-objc" },
+    { name = "toga-core" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/ce/9f/560861bd2de45378b22ba2ab4943ba046575a4682a8c2df5431f0b7eab44/toga_ios-0.5.7.tar.gz", hash = "sha256:0f26241eba676b9d72581730717b97a805903404d229dea7a28f02dcfa53f459", size = 450417, upload-time = "2026-10-01T06:42:19.296Z" }
 wheels = [
@@ -1488,7 +1488,7 @@ name = "toga-web"
 version = "0.5.7"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "toga-core", marker = "(python_full_version >= '3.11' and sys_platform == 'emscripten') or (python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'linux')" },
+    { name = "toga-core" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/47/b0/dd9764807410da6f1542e2612e61c6172e9e03105e6b581ab15ee612b25f/toga_web-0.5.7.tar.gz", hash = "sha256:a42cbb3ff688b3e0c0536ca008430ff4e1ad780e4e7dc350b563ffb49c66b79d", size = 23255, upload-time = "2026-10-01T06:42:16.616Z" }
 wheels = [
@@ -1500,11 +1500,11 @@ name = "toga-winforms"
 version = "0.5.7"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "dotnet-webview2-winforms", marker = "(python_full_version >= '3.11' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "pillow", marker = "(python_full_version >= '3.11' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "platformdirs", version = "4.13.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }, marker = "(python_full_version >= '3.11' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "pythonnet", marker = "(python_full_version >= '3.11' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32')" },
-    { name = "toga-core", marker = "(python_full_version >= '3.11' and sys_platform == 'win32') or (python_full_version == '3.11.*' and sys_platform != 'linux' and sys_platform != 'win32')" },
+    { name = "dotnet-webview2-winforms" },
+    { name = "pillow" },
+    { name = "platformdirs", version = "4.13.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" } },
+    { name = "pythonnet" },
+    { name = "toga-core" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/d3/08/374e88246f286dd8db82190ae08d6bbf41c596b6475233af0ec955fe416f/toga_winforms-0.5.7.tar.gz", hash = "sha256:86d59fca6fcc673e6c1a2428f98c5149692fef35ece156242320c5b61456f0ec", size = 158820, upload-time = "2026-10-01T06:42:15.944Z" }
 wheels = [
@@ -1539,10 +1539,10 @@ name = "typer"
 version = "0.27.3"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "annotated-doc", marker = "python_full_version >= '3.12'" },
-    { name = "colorama", marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
-    { name = "rich", marker = "python_full_version >= '3.12'" },
-    { name = "shellingham", marker = "python_full_version >= '3.12'" },
+    { name = "annotated-doc" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "rich" },
+    { name = "shellingham" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/03/51/d33db42cc72ffd8c30777547b42d01f0cbf9d95a770457698d0174b3ed71/typer-0.27.3.tar.gz", hash = "sha256:d0396f770a560ab1b0a8504e13b5f254b728cedb05c61cf0359e944e50ce8901", size = 205303, upload-time = "2026-10-06T17:24:16.61Z" }
 wheels = [
@@ -1581,8 +1581,8 @@ name = "uvicorn"
 version = "0.54.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "click", version = "8.5.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }, marker = "python_full_version >= '3.11'" },
-    { name = "h11", marker = "python_full_version >= '3.11'" },
+    { name = "click", version = "8.5.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" } },
+    { name = "h11" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz", hash = "sha256:a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620", size = 112283, upload-time = "2026-09-25T06:52:37.601Z" }
 wheels = [
@@ -1591,12 +1591,12 @@ wheels = [
 
 [package.optional-dependencies]
 standard = [
-    { name = "httptools", marker = "python_full_version >= '3.11'" },
-    { name = "python-dotenv", marker = "python_full_version >= '3.11'" },
-    { name = "pyyaml", marker = "python_full_version >= '3.11'" },
-    { name = "uvloop", marker = "python_full_version >= '3.11' and platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'" },
-    { name = "watchfiles", marker = "python_full_version >= '3.11'" },
-    { name = "websockets", marker = "python_full_version >= '3.11'" },
+    { name = "httptools" },
+    { name = "python-dotenv" },
+    { name = "pyyaml" },
+    { name = "uvloop", marker = "platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'" },
+    { name = "watchfiles" },
+    { name = "websockets" },
 ]
 
 [[package]]
@@ -1703,7 +1703,7 @@ name = "watchfiles"
 version = "1.3.0"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
 dependencies = [
-    { name = "anyio", marker = "python_full_version >= '3.11'" },
+    { name = "anyio" },
 ]
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/b3/68/e6aa0b77d217b31f8f486ec0cdfe5e00e6e38dc0be657e7d85819b9faf0a/watchfiles-1.3.0.tar.gz", hash = "sha256:99aee4a07847c06820765fd7b1b49ceac4f3f711ccb7d104655a33231de1c207", size = 108119, upload-time = "2026-09-21T09:08:55.664Z" }
 wheels = [

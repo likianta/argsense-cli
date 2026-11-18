@@ -171,7 +171,10 @@ class CommandLineInterface:
 
         from .converter import name_2_cname
 
-        cmd_name = name or name_2_cname(func.__name__)
+        # a custom name goes through the same conversion as a function name:
+        # the command line speaks one dialect ("bump-version"), whichever
+        # spelling the caller registered ("bump_version" too).
+        cmd_name = name_2_cname(name) if name else name_2_cname(func.__name__)
 
         if (cmd_name in self._cname_2_func) and (new := func) is not (
             old := self._cname_2_func[cmd_name]
