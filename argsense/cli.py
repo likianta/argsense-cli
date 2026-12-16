@@ -41,8 +41,10 @@ class T:
     RenderMode = tp.Literal['auto', 'cli', 'gui', 'tui']
 
     CommandsCollect = tp.Dict[_FunctionId, FuncInfo]
-    # the argument accepted by `cli.run(...)`.
-    Entrance = tp.Union[Func, tp.Dict[str, Func], tp.Iterable[Func], None]
+    # the argument accepted by `cli.run(...)`: a single function, a sequence
+    # of functions, `{'cmd_name': func}` (custom names), or `{group_name:
+    # (func, ...)}` / `{group_name: {'cmd_name': func}}` (grouped).
+    Entrance = tp.Union[Func, tp.Dict[str, tp.Any], tp.Iterable[Func], None]
 
     # the argument accepted by `cli.run_group(...)`.
     #   {<group_name>: (<func>, <func>, ...)}
@@ -332,25 +334,47 @@ class CommandLineInterface:
         scan `caller_frame` for public functions), then tell whether a single
         function should be used as the only entrance.
         """
+        return self._prepare_entrance(entrance, caller_frame)[0]
+
+    def _prepare_entrance(
+        self, entrance: T.Entrance, caller_frame: types.FrameType
+    ) -> tp.Tuple[tp.Optional[T.Func], tp.Optional['T.GroupStructure']]:
+        """
+        Same as `prepare_entrance`, and also return the group structure when
+        `entrance` is given in the grouped dict form.
+        """
         if entrance is None:
             # only scan when nothing was registered explicitly, so that the
             # `@cli` / `cli.add_cmd(...)` style keeps its exact behavior.
             if not self.commands:
                 self._scan_frame(caller_frame)
-            return None
+            return None, None
 
         if callable(entrance):
             self._add_cmd_if_new(entrance)
-            return entrance
+            return entrance, None
 
         if isinstance(entrance, dict):
-            for name, func in entrance.items():
-                self._add_cmd_if_new(func, name)
-            return None
+            if all(callable(x) for x in entrance.values()):
+                # `{'cmd': func, ...}`: custom command names.
+                for name, func in entrance.items():
+                    self._add_cmd_if_new(func, name)
+                return None, None
+
+            # grouped form: `{'group': (func, ...)}` or
+            # `{'group': {'cmd': func, ...}}`. A plain function mixed in with
+            # the groups stays a top-level command (listed as "ungrouped").
+            groups: tp.Dict[str, tp.Any] = {}
+            for name, value in entrance.items():
+                if callable(value):
+                    self._add_cmd_if_new(value, name)
+                else:
+                    groups[name] = value
+            return None, self._add_command_groups(groups)
 
         for func in entrance:
             self._add_cmd_if_new(func)
-        return None
+        return None, None
 
     def resolve_commands(
         self, entrance: T.Entrance, caller_frame: types.FrameType
@@ -359,12 +383,24 @@ class CommandLineInterface:
         Resolve `entrance` into the list of commands it carries, in
         registration order. The tui / gui interfaces use it.
         """
-        preset_func = self.prepare_entrance(entrance, caller_frame)
+        func_infos, _ = self._resolve_commands_and_groups(
+            entrance, caller_frame
+        )
+        return func_infos
+
+    def _resolve_commands_and_groups(
+        self, entrance: T.Entrance, caller_frame: types.FrameType
+    ) -> tp.Tuple[tp.List[T.FuncInfo], tp.Optional['T.GroupStructure']]:
+        """
+        Resolve `entrance` into its commands, and the group structure if it
+        was given in the grouped dict form.
+        """
+        preset_func, groups = self._prepare_entrance(entrance, caller_frame)
         self.resolve_doc_references()
 
         if preset_func is not None:
-            return [self.commands[id(preset_func)]]
-        return list(self.commands.values())
+            return [self.commands[id(preset_func)]], groups
+        return list(self.commands.values()), groups
 
     def resolve_single_command(
         self, entrance: T.Entrance, caller_frame: types.FrameType
@@ -398,6 +434,7 @@ class CommandLineInterface:
             cli.run(foo)          # use `foo` as the only entrance.
             cli.run((foo, bar))   # expose `foo` and `bar` as commands.
             cli.run({'foo': foo, 'baring': bar})  # dict form, custom names.
+            cli.run({'app': (foo, bar), 'debug': (baz,)})  # grouped dict form.
 
         params:
             mode:
@@ -438,11 +475,14 @@ class CommandLineInterface:
         argv, launcher_options = _take_launcher_options(argv)
 
         if mode == 'cli':
-            preset_func = self.prepare_entrance(entrance, sys._getframe(1))
+            preset_func, group_structure = self._prepare_entrance(
+                entrance, sys._getframe(1)
+            )
             return self.exec_argv(
                 argv=argv,
                 preset_func=preset_func,
                 transport_help=kwargs.get('transport_help', False),
+                group_structure=group_structure,
             )
 
         if mode == 'tui':
@@ -481,8 +521,12 @@ class CommandLineInterface:
                 `window` (open a native window instead of serving the form
                 for a browser tab), `port`, `title`.
         """
-        func_infos = self.resolve_commands(entrance, caller_frame)
-        return self._run_gui_form(func_infos, argv=argv, **kwargs)
+        func_infos, groups = self._resolve_commands_and_groups(
+            entrance, caller_frame
+        )
+        return self._run_gui_form(
+            func_infos, argv=argv, groups=groups, **kwargs
+        )
 
     def _run_gui_form(
         self,
@@ -531,10 +575,14 @@ class CommandLineInterface:
             A help request (-h / :help / ...) does not start the form: it is
             forwarded to the cli path, which renders the usual help interface.
         """
-        func_infos = self.resolve_commands(entrance, caller_frame)
+        func_infos, groups = self._resolve_commands_and_groups(
+            entrance, caller_frame
+        )
         if argv is None:
             argv = Argv.from_sys_argv()
-        return self._run_tui_form(func_infos, inline=inline, argv=argv)
+        return self._run_tui_form(
+            func_infos, inline=inline, argv=argv, groups=groups
+        )
 
     def _run_tui_form(
         self,
