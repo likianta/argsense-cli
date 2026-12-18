@@ -70,6 +70,7 @@ def create_launcher(
     port: int = 0,
     show_console: bool = False,
     add_to_desktop_shortcut: bool = True,
+    cwd: str = '',
 ) -> None:
     """
     Wrap a script (or a module) in a launcher that can be double-clicked.
@@ -112,6 +113,9 @@ def create_launcher(
             If target launcher is not generated to desktop (i.e. if you set -
             `output_directory` a specific path), enable this option so we will -
             create a desktop shortcut points to the origin launcher.
+        cwd:
+            The working directory the target runs in. Defaults to the current -
+            directory at packaging time.
     """
     check_requirements(
         source=source,
@@ -133,6 +137,7 @@ def create_launcher(
         window_size=size,
         port=port,
         show_console=show_console,
+        cwd=cwd,
         args=(*_split_target_args(target_args), ':gui'),
     )
 
@@ -141,7 +146,10 @@ def create_launcher(
         # arguments of its own: the launcher already knows what to start.
         cfg.python = file_target
         cfg.args = ()
-        cfg.icon = file_target if kind == 'exe' else icon
+        # `cfg.icon` is already the converted ico (when the input was a png);
+        # reuse it instead of the raw `icon` argument so the shortcut shows a
+        # real icon instead of pointing at a png file.
+        cfg.icon = file_target if kind == 'exe' else cfg.icon
         make_lnk(cfg, file_shortcut, arguments='')
         print(
             ':tv4',

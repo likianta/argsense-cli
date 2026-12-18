@@ -186,6 +186,7 @@ def create_launcher(
     port: int = 0,
     show_console: bool = False,
     args: tp.Sequence[str] = (':gui',),
+    cwd: str = '',
 ) -> tp.Tuple[str, LaunchConfig]:
     """
     Write the launcher (and, optionally, a shortcut to it on the desktop).
@@ -194,8 +195,16 @@ def create_launcher(
     `source` is either a ".py" file to start, or a dotted module to run with
     `-m` (the form of `python -m foo.bar`). `args` are handed to the target
     after its script / module name, and default to the `:gui` token.
+    `cwd` is the working directory the target runs in; it defaults to the
+    current directory.
     """
     is_module = is_module_source(source)
+    if cwd:
+        cwd = os.path.abspath(cwd)
+        if not os.path.isdir(cwd):
+            raise ValueError('no such working directory: {!r}'.format(cwd))
+    else:
+        cwd = os.getcwd()
     if target:
         name = os.path.basename(target).rsplit('.', 1)[0]
     else:
@@ -219,7 +228,7 @@ def create_launcher(
         # absolute: the launcher may be double-clicked from anywhere, and
         # the stub checks the file before it enters `cwd`.
         script='' if is_module else os.path.abspath(source),
-        cwd=os.getcwd(),
+        cwd=cwd,
         args=tuple(args),
         name=name,
         module=source if is_module else '',

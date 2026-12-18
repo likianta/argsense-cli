@@ -1,5 +1,10 @@
 # Changelog
 
+### 3.1.3 (2026-12-19)
+
+- Add `--cwd` to `create_launcher` to set the target working directory.
+- Fix the desktop shortcut icon when a custom png icon is used.
+
 ### 3.1.2 (2026-11-18)
 
 - Fix name mismatches for custom grouped commands.

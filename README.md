@@ -856,6 +856,7 @@ python -m argsense create_launcher myapp.main -n "My App"
 | `-p` / `--port` | the port to serve on; `0` (default) picks a free one at every start |
 | `-c` / `--show-console` | keep a console window open, for debugging |
 | `-d` / `--add-to-desktop-shortcut` | also leave a shortcut on the desktop; on by default, `-D` turns it off |
+| `--cwd` | working directory the target runs in; defaults to the current directory |
 
 There are two forms of output:
 
